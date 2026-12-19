@@ -33,6 +33,8 @@ Apple **App Store** にて無料で配信中です。
   iOS のバックグラウンド復帰機能を活用。iPhone がスリープ状態でも、カメラの電源 ON を検知して自動で接続・位置情報送信を開始します。
 - **高精度リアルタイム GPS**:
   撮影位置のズレを防ぐため、移動速度や測位精度に応じた最適な更新頻度でカメラへジオタグを送信します。
+- **時刻・タイムゾーン自動同期**:
+  カメラとの接続確立時に、iPhone の現在時刻・タイムゾーン・夏時間（DST）を自動でカメラへ同期します。
 - **高いプライバシー保護**:
   位置情報やカメラ識別情報は、iPhone とカメラの間だけで完結します。外部サーバーへの送信や収集は一切行いません。
 
@@ -58,6 +60,8 @@ Available for free on the Apple **App Store**.
   Utilizes iOS CoreBluetooth background preservation and restoration. LumiGeo automatically wakes up and resumes GPS sync whenever your camera powers on.
 - **Accurate Real-Time Geotagging**:
   Continuously supplies high-precision coordinates with optimal transmission intervals, ensuring every shot captures the exact location.
+- **Automatic Clock & Time Zone Sync**:
+  Automatically syncs your iPhone's current time, time zone, and DST settings to the camera each time it connects.
 - **Privacy-First Design**:
   All GPS data and device information stay strictly local between your iPhone and camera. No data is collected, stored remotely, or sent to third-party servers.
 
