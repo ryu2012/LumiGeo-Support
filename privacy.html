@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>LumiGeo - Privacy Policy</title>
+    <link rel="icon" type="image/png" href="icon.png">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-5KGGS291NJ"></script>
     <script>
@@ -82,6 +83,7 @@
         .lang-switch {
             margin-top: 20px;
             display: flex;
+            flex-wrap: wrap;
             justify-content: center;
             gap: 12px;
         }
@@ -162,13 +164,14 @@
 <body>
     <div class="container">
         <header>
-            <div class="back-nav"><a href="index.html">← Support Home</a></div>
+            <div class="back-nav"><a href="index.html" id="back-link">← Support Home</a></div>
             <div class="logo-badge">LumiGeo</div>
-            <h1>Privacy Policy</h1>
-            <p class="subtitle" id="last-updated">最終改定日: 2026年10月10日</p>
-            <div class="lang-switch" role="group" aria-label="言語選択 / Language Selection">
+            <h1 id="page-title">Privacy Policy</h1>
+            <p class="subtitle" id="last-updated">最終改定日: 2026年12月23日</p>
+            <div class="lang-switch" role="group" aria-label="言語選択 / Language Selection / 语言选择">
                 <button class="lang-btn active" id="btn-ja" aria-pressed="true" onclick="setLang('ja')">日本語</button>
                 <button class="lang-btn" id="btn-en" aria-pressed="false" onclick="setLang('en')">English</button>
+                <button class="lang-btn" id="btn-zh" aria-pressed="false" onclick="setLang('zh-Hans')">简体中文</button>
             </div>
         </header>
 
@@ -186,38 +189,47 @@
                         <br><strong>利用目的:</strong> Bluetooth Low Energy（BLE）を介して、ペアリングされたユーザーの Panasonic LUMIX カメラへ直接送信し、撮影された写真にジオタグ（位置情報）を付与するためだけに使用されます。
                     </li>
                     <li><strong>Bluetooth 通信:</strong>
-                        <br>LUMIX カメラと暗号化されたワイヤレス接続を維持し、位置情報パケットを送信するために使用します。
+                        <br>ペアリングされた LUMIX カメラと直接ワイヤレス接続（BLE）を維持し、位置情報の送信、時刻・タイムゾーンの同期、および Wi-Fi 接続開始の連携を行うために使用します。
                     </li>
                     <li><strong>ローカルネットワーク（Wi-Fi）通信:</strong>
-                        <br>一部のカメラ機種（S1シリーズ等）の初回ペアリング時に、カメラのWi-Fi APへ直接通信して登録認証を完了するためにのみ使用します。インターネット通信には一切使用されません。
+                        <br>カメラの Wi-Fi アクセスポイントと直接通信し、（1）一部のカメラ機種（S1シリーズ等）の初回ペアリング認証、および（2）カメラ内の写真・動画のサムネイル閲覧・一覧取得・ダウンロードを行うために使用します。個人情報をインターネット経由で外部送信するためには使用されません。
+                    </li>
+                    <li><strong>写真ライブラリ（写真アプリ）:</strong>
+                        <br>カメラから取り込んだ写真（JPEG/HEIF/RAW）や動画（MP4/MOV）を「写真」アプリへ保存し、必要に応じてユーザーが指定したアルバムへ整理する場合にのみ使用します。当アプリがライブラリ内の写真を外部へアップロード・共有することはありません。なお、保存先に「ファイル」アプリを選択した場合は、端末内の指定場所へローカル保存されます。
                     </li>
                 </ul>
 
                 <h2>3. 外部サーバーへの送信・保管の有無</h2>
-                <p>当アプリで取得された位置情報およびカメラの識別情報（UUID等）は、<strong>すべて iPhone とカメラの間の直接通信のみで処理されます。</strong></p>
+                <p>当アプリで取得・取り込みされる位置情報、カメラの識別情報（UUID等）、および写真・動画は、<strong>すべて iPhone とカメラの間の直接通信のみで処理され、保存を行う場合もユーザーが選択した端末内の保存先（「写真」または「ファイル」）にのみ格納されます。</strong></p>
                 <ul>
-                    <li>開発者のサーバー、クラウドサーバー、外部データベース等への位置情報の送信・蓄積は<strong>一切行いません</strong>。</li>
+                    <li>開発者のサーバー、クラウドサーバー、外部データベース等への位置情報・カメラ情報・メディアデータの送信・蓄積は<strong>一切行いません</strong>。</li>
                     <li>位置情報はメモリ上でのみ処理され、端末ストレージ内に移動ログや軌跡データとして保存されることもありません。</li>
                 </ul>
 
-                <h2>4. アプリ本体のサードパーティ製 SDK・広告・トラッキング</h2>
+                <h2>4. アプリ内課金（買い切りアドオン）</h2>
                 <ul>
-                    <li>当アプリには、広告配信 SDK、行動分析・アナリティクスツール（Google Analytics, Firebase 等）、クラッシュ解析ツールなどのサードパーティ製ライブラリは<strong>一切組み込まれていません</strong>。</li>
-                    <li>広告識別子（IDFA）の取得や、他社アプリをまたいだユーザーの追跡（トラッキング）は行いません。</li>
+                    <li>当アプリでは、任意の買い切り型（非消耗型）アプリ内課金「写真・動画の保存アドオン」を提供しています。決済処理はすべて Apple の App Store（StoreKit）を通じて行われます。</li>
+                    <li>開発者はユーザーの決済情報、請求情報、Apple Account 情報を一切取得・閲覧・保管せず、端末上で Apple StoreKit が返す購入権利（エンタイトルメント）の状態のみを確認します。</li>
                 </ul>
 
-                <h2>5. データの管理と削除</h2>
-                <p>カメラの登録情報（Bluetooth識別子およびユーザーが設定したカスタム表示名）は、端末内のローカルストレージ（UserDefaults）にのみ安全に保存されます。</p>
-                <p>これらの登録情報は、アプリ内の設定画面にある「すべてのカメラ登録をリセット」からいつでも完全に削除できます。また、アプリをアンインストールすることで端末からすべて消去されます。</p>
+                <h2>5. アプリ本体のサードパーティ製 SDK・広告・トラッキング</h2>
+                <ul>
+                    <li>当アプリには、広告配信 SDK、行動分析・アナリティクスツール（Google Analytics, Firebase 等）、クラッシュ解析ツールなどのサードパーティ製ライブラリは<strong>一切組み込まれていません</strong>。</li>
+                    <li>広告識別子（IDFA）の取得や、他社アプリ・ウェブサイトをまたいだユーザーの追跡（トラッキング）は行いません。</li>
+                </ul>
 
-                <h2>6. 権限の変更</h2>
-                <p>ユーザーはいつでも iOS の「設定」>「プライバシーとセキュリティ」>「位置情報サービス」および「Bluetooth」から、当アプリへのアクセス権限を変更または無効化できます。</p>
+                <h2>6. データの管理と削除</h2>
+                <p>カメラの登録情報（Bluetooth識別子およびユーザーが設定したカスタム表示名）、アプリ設定（送信間隔、端末名、取り込み設定）、および取り込み済みアイテムを重複スキップするためのローカル転送履歴は、端末内のローカルストレージ（UserDefaults）にのみ保存されます。</p>
+                <p>カメラの登録情報は設定画面の「すべてのカメラ登録を削除」から、転送履歴は取り込み設定の「取り込み済み履歴をリセット」からいつでも削除できます。また、アプリをアンインストールすることで端末内のアプリデータはすべて消去されます（すでに「写真」アプリや「ファイル」アプリへ保存した写真・動画は、各アプリ上でユーザーが管理します）。</p>
 
-                <h2>7. お問い合わせ</h2>
+                <h2>7. 権限の変更</h2>
+                <p>ユーザーはいつでも iOS の「設定」&gt;「プライバシーとセキュリティ」（または「設定」&gt;「アプリ」&gt;「LumiGeo」）から、位置情報サービス・Bluetooth・ローカルネットワーク・写真へのアクセス権限を変更または無効化できます。</p>
+
+                <h2>8. お問い合わせ</h2>
                 <p>プライバシーポリシーに関するご質問やお問い合わせは、以下のサポート窓口よりご連絡ください：</p>
                 <p><a href="https://github.com/ryu2012/LumiGeo-Support/issues" target="_blank" rel="noopener noreferrer">LumiGeo Support (GitHub Issues)</a></p>
 
-                <h2>8. サポートウェブサイトにおけるアクセス解析 (Google Analytics)</h2>
+                <h2>9. サポートウェブサイトにおけるアクセス解析 (Google Analytics)</h2>
                 <p>当サポートサイト（https://ryu2012.github.io/LumiGeo-Support/）では、サイト利用状況の把握やアクセシビリティ・導線の向上のため、Google社のアクセス解析ツール「Google Analytics」を利用しています。</p>
                 <ul>
                     <li>Google Analytics はデータの収集のために Cookie を使用します。</li>
@@ -225,7 +237,7 @@
                     <li>利用者はブラウザの Cookie を無効に設定することで、データ収集を拒否することが可能です。</li>
                     <li>Google Analytics のデータ収集および処理の仕組みについての詳細は、<a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google のポリシーと規約</a>をご確認ください。</li>
                 </ul>
-                <p style="margin-top: 8px;"><strong>※ iOS アプリ本体との区別について:</strong> LumiGeo アプリ本体には Google Analytics や広告配信等の外部通信ライブラリは一切組み込まれておらず、位置情報やカメラ識別情報の収集・外部送信は行われません。</p>
+                <p style="margin-top: 8px;"><strong>※ iOS アプリ本体との区別について:</strong> LumiGeo アプリ本体には Google Analytics や広告配信等の外部通信ライブラリは一切組み込まれておらず、位置情報やカメラ識別情報、写真・動画の収集・外部送信は行われません。</p>
             </div>
         </div>
 
@@ -233,48 +245,57 @@
         <div id="content-en" style="display: none;">
             <div class="card">
                 <h2>1. Overview</h2>
-                <p>LumiGeo ("the App") is committed to protecting your privacy. The App does not collect, track, sell, or transmit any personal information to external parties or servers without your explicit permission.</p>
+                <p>LumiGeo ("the App") is committed to protecting your privacy. The App does not collect, track, sell, or transmit any personal information to external parties or servers without your explicit consent.</p>
 
                 <h2>2. Information Accessed and Purpose of Use</h2>
-                <p>The App requires access to the following device capabilities solely to provide its core service:</p>
+                <p>The App requires access to the following device capabilities solely to provide its features:</p>
                 <ul>
                     <li><strong>Location Data (Precise GPS):</strong>
                         <br>The App accesses precise GPS location data (latitude, longitude, altitude, and timestamp) while running in the foreground and background.
                         <br><strong>Purpose:</strong> Used exclusively to transmit GPS coordinates directly to your paired Panasonic LUMIX camera via Bluetooth Low Energy (BLE) so that your photographs can be accurately geotagged.
                     </li>
                     <li><strong>Bluetooth Communication:</strong>
-                        <br>Used to maintain a direct, continuous wireless connection with your camera to transmit location coordinates.
+                        <br>Used to maintain a direct wireless BLE connection with your paired LUMIX camera to transmit GPS coordinates, sync camera clock and time zone settings, and coordinate Wi-Fi connection setup.
                     </li>
                     <li><strong>Local Network (Wi-Fi):</strong>
-                        <br>Used solely during the initial pairing process for certain camera models (such as the S1 series) to authenticate directly with the camera's local Wi-Fi. It is never used to communicate over the public internet.
+                        <br>Used to communicate directly with the camera's local Wi-Fi access point for (1) initial pairing authentication on certain camera models (such as the S1 series) and (2) browsing thumbnails, listing, and downloading photos and videos from your camera. It is never used to transmit personal data over the public internet.
+                    </li>
+                    <li><strong>Photo Library (Photos):</strong>
+                        <br>Used only when saving imported photos (JPEG/HEIF/RAW) and videos (MP4/MOV) from your camera to the Photos app and optionally organizing them into a user-selected album. The App never uploads or shares photos from your library externally. When saving to the Files app, files are saved locally on your device.
                     </li>
                 </ul>
 
                 <h2>3. Data Transmission and Storage</h2>
-                <p>All location coordinates and camera identifiers are processed <strong>strictly locally between your iPhone and your camera.</strong></p>
+                <p>All location coordinates, camera identifiers, and imported photos or videos are processed <strong>strictly locally between your iPhone and your camera</strong>, and saved items are stored only in the local destination you choose (Photos or Files).</p>
                 <ul>
-                    <li>No location data or personal identifiers are ever uploaded, collected, or stored on developer servers, cloud services, or external databases.</li>
-                    <li>GPS coordinates are handled transiently in memory and are discarded immediately after transmission to your camera. No historical track logs are recorded to disk.</li>
+                    <li>No location data, camera identifiers, or media files are ever uploaded, collected, or stored on developer servers, cloud services, or external databases.</li>
+                    <li>GPS coordinates are handled transiently in memory and discarded after transmission to your camera. No historical track logs are recorded to disk.</li>
                 </ul>
 
-                <h2>4. App Third-Party Analytics and Advertising</h2>
+                <h2>4. In-App Purchases</h2>
                 <ul>
-                    <li>The App contains <strong>no advertising SDKs, no tracking frameworks, and no third-party analytics services</strong> (such as Firebase or Google Analytics).</li>
+                    <li>The App offers an optional one-time (non-consumable) In-App Purchase, "Photo &amp; Video Save Add-on." All payments are processed solely by Apple through the App Store (StoreKit).</li>
+                    <li>The developer does not receive, access, or store your payment details, billing information, or Apple Account credentials. The App checks only the local purchase entitlement status provided by Apple StoreKit on your device.</li>
+                </ul>
+
+                <h2>5. App Third-Party Analytics and Advertising</h2>
+                <ul>
+                    <li>The App contains <strong>no advertising SDKs, no tracking frameworks, no crash analytics, and no third-party analytics services</strong> (such as Firebase or Google Analytics).</li>
                     <li>The App does not access the Advertising Identifier (IDFA) and never tracks users across other apps or websites.</li>
                 </ul>
 
-                <h2>5. Data Retention and Deletion</h2>
-                <p>Pairing metadata (camera Bluetooth UUIDs and user-customized labels) is stored locally on your device in standard iOS UserDefaults.</p>
-                <p>You can remove this data at any time via the "Reset All Camera Pairings" button inside the App's Settings, or simply by uninstalling the App from your device.</p>
+                <h2>6. Data Retention and Deletion</h2>
+                <p>Camera pairing metadata (Bluetooth identifiers and user-customized labels), app settings (transmission interval, friendly name, and transfer settings), and local transfer-history records (used to skip already-imported items) are stored locally on your device in standard iOS UserDefaults.</p>
+                <p>You can delete camera registrations at any time via "Delete All Camera Registrations" in Settings, and clear transfer history via "Reset Transfer History" in transfer settings. Uninstalling the App removes all local app data from your device (photos and videos already saved to Photos or Files remain managed by you in those apps).</p>
 
-                <h2>6. Revoking Permissions</h2>
-                <p>You may change or revoke location and Bluetooth permissions at any time via iOS Settings &gt; Privacy &amp; Security &gt; Location Services / Bluetooth.</p>
+                <h2>7. Revoking Permissions</h2>
+                <p>You may change or revoke Location Services, Bluetooth, Local Network, and Photos permissions at any time via iOS Settings &gt; Privacy &amp; Security (or Settings &gt; Apps &gt; LumiGeo).</p>
 
-                <h2>7. Contact Information</h2>
+                <h2>8. Contact Information</h2>
                 <p>If you have any questions regarding this Privacy Policy, please contact us at:</p>
                 <p><a href="https://github.com/ryu2012/LumiGeo-Support/issues" target="_blank" rel="noopener noreferrer">LumiGeo Support (GitHub Issues)</a></p>
 
-                <h2>8. Website Analytics (Google Analytics)</h2>
+                <h2>9. Website Analytics (Google Analytics)</h2>
                 <p>This support website (https://ryu2012.github.io/LumiGeo-Support/) uses Google Analytics, a web analytics service provided by Google LLC, to measure website traffic and improve usability.</p>
                 <ul>
                     <li>Google Analytics uses cookies to collect anonymous usage and traffic data.</li>
@@ -282,50 +303,170 @@
                     <li>You can disable cookies through your browser settings to decline data collection.</li>
                     <li>For more information on how Google collects and processes data, please visit <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites or apps that use our services</a>.</li>
                 </ul>
-                <p style="margin-top: 8px;"><strong>Note regarding the iOS App:</strong> The LumiGeo iOS application itself does NOT contain Google Analytics, advertising SDKs, or any telemetry frameworks. All camera communications and GPS data stay strictly local on your device.</p>
+                <p style="margin-top: 8px;"><strong>Note regarding the iOS App:</strong> The LumiGeo iOS application itself does NOT contain Google Analytics, advertising SDKs, or any telemetry frameworks. All camera communications, GPS data, and imported media stay strictly local on your device.</p>
+            </div>
+        </div>
+
+        <!-- Simplified Chinese Version -->
+        <div id="content-zh" style="display: none;">
+            <div class="card">
+                <h2>1. 基本方针</h2>
+                <p>LumiGeo（以下简称“本应用”）高度重视您的隐私保护。未经您的明确同意，本应用不会收集、追踪、出售或向外部第三方及服务器发送任何个人信息。</p>
+
+                <h2>2. 访问的信息与使用目的</h2>
+                <p>本应用仅在提供相关功能所需范围内访问以下设备能力与数据：</p>
+                <ul>
+                    <li><strong>位置信息（高精度 GPS）:</strong>
+                        <br>在本应用前台运行及后台运行时获取高精度 GPS 位置信息（纬度、经度、海拔与时间戳）。
+                        <br><strong>使用目的:</strong> 仅用于通过低功耗蓝牙（BLE）直接发送至您已配对的 Panasonic LUMIX 相机，为拍摄的照片写入准确的地理标记。
+                    </li>
+                    <li><strong>蓝牙通信:</strong>
+                        <br>用于与已配对的 LUMIX 相机保持直接无线连接（BLE），以发送 GPS 坐标、同步相机时间与时区，并协助建立 Wi-Fi 连接。
+                    </li>
+                    <li><strong>本地网络（Wi-Fi）通信:</strong>
+                        <br>用于与相机本地 Wi-Fi 热点直接通信，以实现（1）部分机型（如 S1 系列）的首次配对认证，以及（2）浏览缩略图、获取文件列表并从相机下载照片和视频。绝不用于通过公网向外传输个人信息。
+                    </li>
+                    <li><strong>照片图库（“照片”应用）:</strong>
+                        <br>仅在将从相机导入的照片（JPEG/HEIF/RAW）或视频（MP4/MOV）保存至“照片”应用，以及按需整理到您指定的相簿时使用。本应用不会将图库中的照片上传或分享至外部。若选择保存至“文件”应用，文件将保存在设备本地指定位置。
+                    </li>
+                </ul>
+
+                <h2>3. 数据传输与存储</h2>
+                <p>所有位置信息、相机标识符以及导入的照片和视频<strong>均仅在您的 iPhone 与相机之间进行本地直接处理</strong>；保存的内容也仅存储在您选择的本地位置（“照片”或“文件”）。</p>
+                <ul>
+                    <li>本应用<strong>不会</strong>将位置信息、相机标识符或媒体文件上传、收集或存储到开发者服务器、云端服务或任何外部数据库。</li>
+                    <li>GPS 坐标仅在内存中临时处理，发送至相机后即行丢弃，不会在设备存储中保存移动轨迹日志。</li>
+                </ul>
+
+                <h2>4. 应用内购买</h2>
+                <ul>
+                    <li>本应用提供可选的一次性买断（非消耗型）应用内购买项目“照片与视频保存附加功能”。所有付款均仅通过 Apple 的 App Store（StoreKit）处理。</li>
+                    <li>开发者不会接收、访问或存储您的付款信息、账单信息或 Apple 账户凭据；本应用仅在设备本地验证 Apple StoreKit 返回的购买权益状态。</li>
+                </ul>
+
+                <h2>5. 应用内的第三方 SDK、广告与追踪</h2>
+                <ul>
+                    <li>本应用<strong>未集成任何广告 SDK、追踪框架、崩溃分析工具或第三方统计分析服务</strong>（如 Firebase、Google Analytics 等）。</li>
+                    <li>本应用不会访问广告标识符（IDFA），也不会跨其他应用或网站追踪用户。</li>
+                </ul>
+
+                <h2>6. 数据管理与删除</h2>
+                <p>相机配对信息（蓝牙标识符及自定义名称）、应用设置（发送间隔、设备名称、传输设置）以及用于跳过已导入项目的本地传输记录，仅保存在设备本地的 iOS UserDefaults 中。</p>
+                <p>您可以随时在设置中通过“删除所有相机的注册信息”删除相机配对信息，或通过传输设置中的“重置导入记录”清除传输记录。卸载本应用将删除设备上的所有应用本地数据（已保存至“照片”或“文件”应用中的照片和视频，仍由您在相应应用中自行管理）。</p>
+
+                <h2>7. 更改权限</h2>
+                <p>您可以随时前往 iOS“设置”&gt;“隐私与安全性”（或“设置”&gt;“App”&gt;“LumiGeo”），更改或关闭定位服务、蓝牙、本地网络及照片访问权限。</p>
+
+                <h2>8. 联系方式</h2>
+                <p>如对本隐私政策有任何疑问或建议，请通过以下支持页面联系我们：</p>
+                <p><a href="https://github.com/ryu2012/LumiGeo-Support/issues" target="_blank" rel="noopener noreferrer">LumiGeo Support (GitHub Issues)</a></p>
+
+                <h2>9. 支持网站访问分析（Google Analytics）</h2>
+                <p>本支持网站（https://ryu2012.github.io/LumiGeo-Support/）使用由 Google 提供的网站分析服务“Google Analytics”，用于了解访问情况并改善可用性与无障碍体验。</p>
+                <ul>
+                    <li>Google Analytics 使用 Cookie 收集匿名的访问与流量数据。</li>
+                    <li>所收集的流量数据经过匿名化处理，不包含可识别个人身份的信息。</li>
+                    <li>您可以通过浏览器设置禁用 Cookie，以拒绝数据收集。</li>
+                    <li>有关 Google 如何收集和处理数据的详情，请参阅 <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">Google 隐私权和条款</a>。</li>
+                </ul>
+                <p style="margin-top: 8px;"><strong>※ 与 iOS 应用本体的区别:</strong> LumiGeo iOS 应用本身不包含 Google Analytics、广告 SDK 或任何遥测框架，不会收集或向外部发送位置信息、相机标识符及照片或视频。</p>
             </div>
         </div>
 
         <footer>
-            <p><strong>免責事項 / Disclaimer:</strong> LUMIX および Panasonic は、パナソニックホールディングス株式会社の登録商標または商標です。LumiGeo は独立したサードパーティツールであり、パナソニックと提携、承認、支援されているものではありません。<br>Panasonic and LUMIX are registered trademarks of Panasonic Holdings Corporation. LumiGeo is an independent third-party tool and is not affiliated with, endorsed, or sponsored by Panasonic.</p>
+            <p><strong>免責事項 / Disclaimer / 免责声明:</strong> LUMIX および Panasonic は、パナソニックホールディングス株式会社の登録商標または商標です。LumiGeo は独立したサードパーティツールであり、パナソニックと提携、承認、支援されているものではありません。<br>Panasonic and LUMIX are registered trademarks of Panasonic Holdings Corporation. LumiGeo is an independent third-party tool and is not affiliated with, endorsed, or sponsored by Panasonic.<br>Panasonic 和 LUMIX 是松下控股株式会社（Panasonic Holdings Corporation）的注册商标或商标。LumiGeo 为独立的第三方工具，与松下公司无隶属、认可或赞助关系。</p>
             <p style="margin-top: 10px;">&copy; 2026 LumiGeo Team. All rights reserved.</p>
         </footer>
     </div>
 
     <script>
-        function setLang(lang) {
-            const jaContent = document.getElementById('content-ja');
-            const enContent = document.getElementById('content-en');
-            const lastUpdated = document.getElementById('last-updated');
-            const btnJa = document.getElementById('btn-ja');
-            const btnEn = document.getElementById('btn-en');
-
-            if (lang === 'ja') {
-                jaContent.style.display = 'block';
-                enContent.style.display = 'none';
-                lastUpdated.textContent = '最終改定日: 2026年10月10日';
-                document.documentElement.lang = 'ja';
-                btnJa.classList.add('active');
-                btnJa.setAttribute('aria-pressed', 'true');
-                btnEn.classList.remove('active');
-                btnEn.setAttribute('aria-pressed', 'false');
-            } else {
-                jaContent.style.display = 'none';
-                enContent.style.display = 'block';
-                lastUpdated.textContent = 'Last updated: October 10, 2026';
-                document.documentElement.lang = 'en';
-                btnJa.classList.remove('active');
-                btnJa.setAttribute('aria-pressed', 'false');
-                btnEn.classList.add('active');
-                btnEn.setAttribute('aria-pressed', 'true');
+        const LANG_UI = {
+            ja: {
+                contentId: 'content-ja',
+                btnId: 'btn-ja',
+                htmlLang: 'ja',
+                pageTitle: 'プライバシーポリシー',
+                lastUpdated: '最終改定日: 2026年12月23日',
+                backLink: '← サポートホーム'
+            },
+            en: {
+                contentId: 'content-en',
+                btnId: 'btn-en',
+                htmlLang: 'en',
+                pageTitle: 'Privacy Policy',
+                lastUpdated: 'Last updated: December 23, 2026',
+                backLink: '← Support Home'
+            },
+            'zh-Hans': {
+                contentId: 'content-zh',
+                btnId: 'btn-zh',
+                htmlLang: 'zh-Hans',
+                pageTitle: '隐私政策',
+                lastUpdated: '最后更新日期：2026年12月23日',
+                backLink: '← 返回支持主页'
             }
+        };
 
-            if (typeof gtag === 'function') {
+        function normalizeLang(lang) {
+            if (!lang) return null;
+            const lower = String(lang).toLowerCase();
+            if (lower === 'ja' || lower.startsWith('ja-')) return 'ja';
+            if (lower === 'zh' || lower === 'zh-hans' || lower === 'zh-cn' || lower.startsWith('zh-hans-') || lower.startsWith('zh-cn-')) return 'zh-Hans';
+            if (lower === 'zh-sg' || lower.startsWith('zh-')) return 'zh-Hans';
+            if (lower === 'en' || lower.startsWith('en-')) return 'en';
+            return null;
+        }
+
+        function setLang(lang, isInitial = false) {
+            const normalized = normalizeLang(lang) || 'en';
+            const ui = LANG_UI[normalized];
+
+            Object.entries(LANG_UI).forEach(([key, cfg]) => {
+                const content = document.getElementById(cfg.contentId);
+                const btn = document.getElementById(cfg.btnId);
+                const isActive = key === normalized;
+                if (content) content.style.display = isActive ? 'block' : 'none';
+                if (btn) {
+                    btn.classList.toggle('active', isActive);
+                    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                }
+            });
+
+            document.documentElement.lang = ui.htmlLang;
+            const pageTitle = document.getElementById('page-title');
+            const lastUpdated = document.getElementById('last-updated');
+            const backLink = document.getElementById('back-link');
+            if (pageTitle) pageTitle.textContent = ui.pageTitle;
+            if (lastUpdated) lastUpdated.textContent = ui.lastUpdated;
+            if (backLink) backLink.textContent = ui.backLink;
+
+            if (!isInitial && typeof gtag === 'function') {
                 gtag('event', 'switch_language', {
-                    selected_language: lang
+                    selected_language: normalized
                 });
             }
         }
+
+        (function initLang() {
+            const params = new URLSearchParams(window.location.search);
+            const paramLang = normalizeLang(params.get('lang'));
+            if (paramLang) {
+                setLang(paramLang, true);
+                return;
+            }
+
+            const candidates = Array.isArray(navigator.languages) && navigator.languages.length > 0
+                ? navigator.languages
+                : [navigator.language];
+            for (const candidate of candidates) {
+                const detected = normalizeLang(candidate);
+                if (detected) {
+                    setLang(detected, true);
+                    return;
+                }
+            }
+            setLang('en', true);
+        })();
     </script>
 </body>
 </html>
