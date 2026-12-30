@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LumiGeo - Panasonic LUMIX GPS Geotagging App</title>
+    <title>LumiGeo - Panasonic LUMIX GPS Geotagging &amp; Media Import App</title>
     <link rel="icon" type="image/png" href="icon.png">
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-5KGGS291NJ"></script>
@@ -75,12 +75,13 @@
         p.subtitle {
             color: var(--text-muted);
             font-size: 1.05rem;
-            max-width: 600px;
+            max-width: 640px;
             margin: 0 auto;
         }
         .lang-switch {
             margin-top: 20px;
             display: flex;
+            flex-wrap: wrap;
             justify-content: center;
             gap: 12px;
         }
@@ -159,7 +160,7 @@
             margin-bottom: 12px;
         }
         li { margin-bottom: 6px; }
-        
+
         /* DADS Link Text Underline Requirement */
         a {
             color: var(--primary);
@@ -171,7 +172,7 @@
             color: var(--primary-hover);
             text-decoration-thickness: 2px;
         }
-        
+
         .btn-link {
             display: inline-flex;
             align-items: center;
@@ -220,70 +221,11 @@
             width: auto;
             display: block;
         }
-        .source-box {
-            margin-top: 18px;
-            background-color: var(--feature-bg);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 16px;
-        }
-        .source-box-label {
-            display: block;
-            font-weight: 700;
-            font-size: 0.95rem;
-            margin-bottom: 8px;
-            color: var(--text-color);
-        }
-        .source-input-group {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            align-items: stretch;
-        }
-        .source-input {
-            flex: 1 1 280px;
-            min-height: 44px;
-            padding: 10px 14px;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.95rem;
-            background-color: var(--card-bg);
-            color: var(--text-color);
-            border: 1px solid var(--border);
-            border-radius: 8px;
-        }
-        .copy-btn {
-            min-height: 44px;
-            min-width: 96px;
-            padding: 10px 18px;
-            background-color: var(--primary);
-            color: #ffffff;
-            border: 2px solid var(--primary);
-            border-radius: 8px;
-            font-weight: 700;
-            font-size: 0.95rem;
-            cursor: pointer;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            transition: all 0.2s ease;
-        }
-        @media (prefers-color-scheme: dark) {
-            .copy-btn {
-                color: #0f172a;
-            }
-        }
-        .copy-btn:hover {
-            background-color: var(--primary-hover);
-            border-color: var(--primary-hover);
-        }
-        .install-guide-list {
-            margin-top: 16px;
-            padding-left: 20px;
-            font-size: 0.95rem;
-            color: var(--text-muted);
-        }
         .faq-item {
             margin-bottom: 20px;
+        }
+        .faq-item:last-child {
+            margin-bottom: 0;
         }
         .faq-question {
             font-weight: 700;
@@ -326,12 +268,13 @@
 <body>
     <div class="container">
         <header>
-            <img src="icon.png" alt="LumiGeo アプリアイコン" class="app-icon">
+            <img src="icon.png" alt="LumiGeo" class="app-icon">
             <h1>LumiGeo</h1>
-            <p class="subtitle" id="tagline">Panasonic LUMIX カメラ GPS ジオタグ自動同期 iOS アプリケーション</p>
-            <div class="lang-switch" role="group" aria-label="言語選択 / Language Selection">
+            <p class="subtitle" id="tagline">Panasonic LUMIX カメラ GPS 自動同期・写真動画取り込み iOS アプリ</p>
+            <div class="lang-switch" role="group" aria-label="言語選択 / Language Selection / 语言选择">
                 <button class="lang-btn active" id="btn-ja" aria-pressed="true" onclick="setLang('ja')">日本語</button>
                 <button class="lang-btn" id="btn-en" aria-pressed="false" onclick="setLang('en')">English</button>
+                <button class="lang-btn" id="btn-zh" aria-pressed="false" onclick="setLang('zh-Hans')">简体中文</button>
             </div>
         </header>
 
@@ -339,41 +282,49 @@
         <main id="content-ja">
             <section class="card" aria-labelledby="heading-about-ja">
                 <h2 id="heading-about-ja">アプリ概要</h2>
-                <p><strong>LumiGeo（ルミジオ）</strong> は、Panasonic LUMIX カメラをお使いのフォトグラファーのための、常時 Bluetooth Low Energy (BLE) バックグラウンド接続・高精度 GPS 位置情報自動同期 iOS アプリケーションです。</p>
-                <p style="margin-top: 8px;">iPhone をポケットやバッグに入れたまま、カメラの電源を入れるだけで自動的に再接続し、撮影写真へリアルタイムに正確な位置情報を記録します。</p>
+                <p><strong>LumiGeo（ルミジオ）</strong> は、Panasonic LUMIX カメラをお使いのフォトグラファーのための、常時 Bluetooth Low Energy (BLE) バックグラウンド接続・高精度 GPS 位置情報・時刻自動同期 iOS アプリケーションです。対応カメラからの写真・動画 Wi-Fi 取り込みにも対応し、日本語・英語・簡体字中国語の 3 言語でご利用いただけます。</p>
+                <p style="margin-top: 8px;">iPhone をポケットやバッグに入れたまま、カメラの電源を入れるだけで自動的に再接続し、撮影写真へリアルタイムに正確な位置情報と時刻を記録します（位置情報・時刻同期、および写真・動画の一覧閲覧は無料。保存機能のみ買い切りアドオンで解放）。</p>
 
                 <h3>主な特徴</h3>
                 <div class="feature-grid">
                     <div class="feature-item">
-                        <div class="feature-title">⚡ 自動再接続 & バックグラウンド同期</div>
-                        <div class="feature-desc">iOS のバックグラウンド復帰機能を活用。iPhone がスリープ状態でも、カメラの電源 ON を検知して自動で接続・位置情報送信を開始します。</div>
+                        <div class="feature-title">⚡ 自動再接続 &amp; バックグラウンド同期</div>
+                        <div class="feature-desc">iOS の CoreBluetooth バックグラウンド復帰機能を活用。iPhone がスリープ状態でも、カメラの電源 ON を検知して自動で接続・位置情報送信を開始します。</div>
                     </div>
                     <div class="feature-item">
                         <div class="feature-title">📍 高精度リアルタイム GPS</div>
-                        <div class="feature-desc">撮影位置のズレを防ぐため、移動速度や測位精度に応じた最適な更新頻度でカメラへジオタグを送信します。</div>
+                        <div class="feature-desc">撮影位置のズレを防ぐため、移動速度や測位精度に応じた最適な更新頻度でカメラへ緯度・経度・高度を送信します。</div>
                     </div>
                     <div class="feature-item">
                         <div class="feature-title">🕒 時刻・タイムゾーン自動同期</div>
                         <div class="feature-desc">カメラとの接続確立時に、iPhone の現在時刻・タイムゾーン・夏時間（DST）を自動でカメラへ同期します。</div>
                     </div>
                     <div class="feature-item">
+                        <div class="feature-title">📷 Wi-Fi 写真・動画取り込み（閲覧無料／保存は買い切り）</div>
+                        <div class="feature-desc">Bluetooth からカメラの Wi-Fi を起動して接続し、JPEG / HEIF / RAW (.RW2) 写真や MP4 / MOV 動画を撮影日ごとのサムネイル一覧・形式フィルタ・未取り込みフィルタで閲覧できます。買い切りアドオン「写真・動画の保存アドオン」で、「写真」アプリ（指定アルバム対応・デフォルト「LumiGeo」）や「ファイル」アプリへの保存、RAW+JPEG / RAW+HEIF のペア保存を解放できます。</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-title">🌐 3 言語対応 &amp; 複数カメラ管理</div>
+                        <div class="feature-desc">UI・権限説明・通信ログ（通常／詳細モード）すべてが日本語・英語・簡体字中国語に対応。複数の LUMIX ボディを登録してワンタップで切り替えられます。</div>
+                    </div>
+                    <div class="feature-item">
                         <div class="feature-title">🔒 高いプライバシー保護</div>
-                        <div class="feature-desc">位置情報やカメラ識別情報は、iPhone とカメラの間だけで完結します。外部サーバーへの送信や収集は一切行いません。</div>
+                        <div class="feature-desc">位置情報、カメラ識別情報、取り込んだ写真・動画はすべて iPhone とカメラの間だけで完結します。外部サーバーへの送信・広告 SDK・トラッキングは一切ありません。</div>
                     </div>
                 </div>
 
                 <h3>動作確認済み機種</h3>
                 <ul>
-                    <li><strong>LUMIX Sync 方式</strong>: Panasonic LUMIX S1（ペアリング時 Wi-Fi 認証 ➡ BLE 同期）</li>
-                    <li><strong>LUMIX Lab 方式</strong>: Panasonic LUMIX S9 / LUMIX L10（BLE 直接同期）</li>
+                    <li><strong>LUMIX Lab 方式</strong>: Panasonic LUMIX DC-S9 / DC-L10（BLE 直接同期・Wi-Fi 写真動画取り込み）</li>
+                    <li><strong>LUMIX Sync 方式</strong>: Panasonic LUMIX DC-S1 / DC-S9（ペアリング時 Wi-Fi 認証 ➡ BLE 同期・Wi-Fi 写真動画取り込み）</li>
                 </ul>
             </section>
 
             <section class="card" aria-labelledby="heading-install-ja">
                 <h2 id="heading-install-ja">ダウンロード (App Store)</h2>
-                <p>LumiGeo は Apple <strong>App Store</strong> にて無料で配信中です。以下のリンクからダウンロードいただけます。</p>
+                <p>LumiGeo は Apple <strong>App Store</strong> にて無料で配信中です。GPS・時刻同期およびカメラ内メディアの一覧・サムネイル閲覧は無料でご利用いただけます。写真・動画の保存機能のみ、任意の買い切り（非消耗型）アドオン「写真・動画の保存アドオン」で解放できます（月額課金や自動更新はありません）。</p>
                 <div class="install-badges">
-                    <a href="https://apps.apple.com/app/lumigeo/id6831895829" target="_blank" rel="noopener noreferrer" class="badge-link" aria-label="App Store から LumiGeo をダウンロード">
+                    <a href="https://apps.apple.com/app/lumigeo/id6831895829" target="_blank" rel="noopener noreferrer" class="badge-link" aria-label="App Store から LumiGeo をダウンロード" onclick="trackInstallClick('app_store')">
                         <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/ja-jp?size=250x83" alt="App Store からダウンロード" class="badge-img" height="48">
                     </a>
                 </div>
@@ -391,11 +342,19 @@
                 </div>
                 <div class="faq-item">
                     <div class="faq-question">Q. 位置情報などのデータは外部に送信されますか？</div>
-                    <div class="faq-answer">いいえ。すべての位置情報および機器情報は端末とカメラの間で完結し、外部サーバーへの通信やデータ収集は一切行われません。</div>
+                    <div class="faq-answer">いいえ。位置情報、機器情報、取り込んだ写真・動画は端末とカメラの間だけで完結し、外部サーバーへの通信やデータ収集は一切行われません。</div>
                 </div>
                 <div class="faq-item">
                     <div class="faq-question">Q. カメラの時刻も自動で同期されますか？</div>
                     <div class="faq-answer">はい。カメラとの接続が確立するたびに、iPhone の現在時刻・タイムゾーン・夏時間（DST）がカメラへ自動で送信され同期されます。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Q. 写真・動画の取り込み機能は有料ですか？</div>
+                    <div class="faq-answer">カメラとの接続や写真・動画の一覧・サムネイル閲覧は無料でお試しいただけます。選択した写真・動画の保存機能のみ、任意の買い切り（非消耗型）アドオン「写真・動画の保存アドオン」で解放されます。月額料金や自動更新はありません。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Q. 保存先を「ファイル」または「写真」にした場合、どこに保存されますか？</div>
+                    <div class="faq-answer">「ファイル」アプリを保存先にした場合は、iPhone の「ファイル」アプリ内の「この iPhone 内」＞「LumiGeo」＞「LumiGeo」フォルダにオリジナルファイル（JPEG / HEIF / RAW (.RW2) / 動画）がそのまま保存されます（同名ファイルがある場合は <code>_1</code> などの連番が付与されます）。「写真」アプリを保存先にした場合は、指定したアルバム（デフォルト「LumiGeo」）へ保存・整理されます。</div>
                 </div>
             </section>
 
@@ -413,7 +372,7 @@
 
             <section class="card" aria-labelledby="heading-privacy-ja">
                 <h2 id="heading-privacy-ja">プライバシーポリシー</h2>
-                <p>LumiGeo はユーザーのプライバシーを最優先に尊重しています。収集するデータの詳細や利用目的については、<a href="privacy.html">プライバシーポリシー</a>をご確認ください。</p>
+                <p>LumiGeo はユーザーのプライバシーを最優先に尊重しています。取り扱う権限・ローカル保存データ・アプリ内課金の詳細については、<a href="privacy.html?lang=ja">プライバシーポリシー</a>をご確認ください。</p>
             </section>
         </main>
 
@@ -421,8 +380,8 @@
         <main id="content-en" style="display: none;">
             <section class="card" aria-labelledby="heading-about-en">
                 <h2 id="heading-about-en">About LumiGeo</h2>
-                <p><strong>LumiGeo</strong> is an iOS utility app tailored for photographers using Panasonic LUMIX cameras, offering seamless Bluetooth Low Energy (BLE) background reconnection and precise real-time GPS location synchronization.</p>
-                <p style="margin-top: 8px;">Keep your iPhone in your pocket or camera bag; simply turn on your camera, and LumiGeo automatically connects and writes accurate geotags to your photos.</p>
+                <p><strong>LumiGeo</strong> is an iOS utility app tailored for photographers using Panasonic LUMIX cameras, offering seamless Bluetooth Low Energy (BLE) background reconnection, accurate real-time GPS geotagging, and automatic clock/time zone sync. It also supports Wi-Fi photo &amp; video import from compatible cameras and is fully localized in Japanese, English, and Simplified Chinese.</p>
+                <p style="margin-top: 8px;">Keep your iPhone in your pocket or camera bag; simply turn on your camera, and LumiGeo automatically reconnects and writes accurate location and time data to your photos. GPS/clock sync and media list browsing are free; saving photos and videos is unlocked by an optional one-time add-on.</p>
 
                 <h3>Key Features</h3>
                 <div class="feature-grid">
@@ -432,30 +391,38 @@
                     </div>
                     <div class="feature-item">
                         <div class="feature-title">📍 Accurate Real-Time Geotagging</div>
-                        <div class="feature-desc">Continuously supplies high-precision coordinates with optimal transmission intervals, ensuring every shot captures the exact location.</div>
+                        <div class="feature-desc">Continuously supplies high-precision latitude, longitude, and altitude with optimal transmission intervals, ensuring every shot captures the exact location.</div>
                     </div>
                     <div class="feature-item">
-                        <div class="feature-title">🕒 Automatic Clock & Time Zone Sync</div>
+                        <div class="feature-title">🕒 Automatic Clock &amp; Time Zone Sync</div>
                         <div class="feature-desc">Automatically syncs your iPhone's current time, time zone, and DST settings to the camera each time it connects.</div>
                     </div>
                     <div class="feature-item">
+                        <div class="feature-title">📷 Wi-Fi Photo &amp; Video Import (Browse Free / One-Time Save Add-on)</div>
+                        <div class="feature-desc">Start camera Wi-Fi from Bluetooth and browse JPEG / HEIF / RAW (.RW2) photos and MP4 / MOV videos grouped by date with format and unimported filters. The optional one-time "Photo &amp; Video Save Add-on" unlocks saving to the Photos app (custom album supported, default "LumiGeo") or Files app, including RAW+JPEG / RAW+HEIF pairs.</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-title">🌐 3 Languages &amp; Multi-Camera Management</div>
+                        <div class="feature-desc">Fully supports Japanese, English, and Simplified Chinese across the UI, permission prompts, and communication logs (Normal &amp; Detailed modes). Register multiple LUMIX bodies and switch with a single tap.</div>
+                    </div>
+                    <div class="feature-item">
                         <div class="feature-title">🔒 Privacy-First Design</div>
-                        <div class="feature-desc">All GPS data and device information stay strictly local between your iPhone and camera. No data is collected, stored remotely, or sent to third-party servers.</div>
+                        <div class="feature-desc">All GPS data, camera identifiers, and imported media stay strictly local between your iPhone and camera. No external servers, advertising SDKs, or tracking are involved.</div>
                     </div>
                 </div>
 
                 <h3>Verified Camera Models</h3>
                 <ul>
-                    <li><strong>LUMIX Sync Protocol</strong>: Panasonic LUMIX S1 (Wi-Fi pairing auth ➡ BLE sync)</li>
-                    <li><strong>LUMIX Lab Protocol</strong>: Panasonic LUMIX S9 / LUMIX L10 (Direct BLE sync)</li>
+                    <li><strong>LUMIX Lab Protocol</strong>: Panasonic LUMIX DC-S9 / DC-L10 (Direct BLE sync &amp; Wi-Fi media import)</li>
+                    <li><strong>LUMIX Sync Protocol</strong>: Panasonic LUMIX DC-S1 / DC-S9 (Wi-Fi pairing auth ➡ BLE sync &amp; Wi-Fi media import)</li>
                 </ul>
             </section>
 
             <section class="card" aria-labelledby="heading-install-en">
                 <h2 id="heading-install-en">Download (App Store)</h2>
-                <p>LumiGeo is available for free on the Apple <strong>App Store</strong>. Download it using the badge below:</p>
+                <p>LumiGeo is available for free on the Apple <strong>App Store</strong>. GPS and clock sync as well as browsing camera photo/video lists and thumbnails are free. Saving photos and videos can be unlocked with the optional one-time (non-consumable) "Photo &amp; Video Save Add-on" — no subscription or auto-renewal.</p>
                 <div class="install-badges">
-                    <a href="https://apps.apple.com/app/lumigeo/id6831895829" target="_blank" rel="noopener noreferrer" class="badge-link" aria-label="Download LumiGeo on the App Store">
+                    <a href="https://apps.apple.com/app/lumigeo/id6831895829" target="_blank" rel="noopener noreferrer" class="badge-link" aria-label="Download LumiGeo on the App Store" onclick="trackInstallClick('app_store')">
                         <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" class="badge-img" height="48">
                     </a>
                 </div>
@@ -473,16 +440,24 @@
                 </div>
                 <div class="faq-item">
                     <div class="faq-question">Q. Is any location data uploaded to servers?</div>
-                    <div class="faq-answer">No. All geolocation data remains strictly local between your iPhone and the camera. No servers or telemetry are involved.</div>
+                    <div class="faq-answer">No. All geolocation data, device information, and imported media remain strictly local between your iPhone and the camera. No servers or telemetry are involved.</div>
                 </div>
                 <div class="faq-item">
                     <div class="faq-question">Q. Does LumiGeo also sync the camera's clock?</div>
                     <div class="faq-answer">Yes. Each time LumiGeo connects to your camera, it automatically sends your iPhone's current time, time zone, and daylight saving time (DST) settings to keep the camera clock in sync.</div>
                 </div>
+                <div class="faq-item">
+                    <div class="faq-question">Q. Is the photo &amp; video import feature paid?</div>
+                    <div class="faq-answer">Connecting to your camera and browsing photo/video lists and thumbnails are completely free. Only saving selected photos and videos requires the optional one-time (non-consumable) "Photo &amp; Video Save Add-on" — there is no subscription or auto-renewal.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Q. Where are files saved when choosing Files or Photos?</div>
+                    <div class="faq-answer">When saving to the Files app, original files (JPEG / HEIF / RAW (.RW2) / videos) are saved to "On My iPhone" &gt; "LumiGeo" &gt; "LumiGeo" (if a filename already exists, a numeric suffix such as <code>_1</code> is appended). When saving to the Photos app, items are saved and organized into your selected album (default: "LumiGeo").</div>
+                </div>
             </section>
 
             <section class="card" aria-labelledby="heading-support-en">
-                <h2 id="heading-support-en">Support & Feedback</h2>
+                <h2 id="heading-support-en">Support &amp; Feedback</h2>
                 <p>If you encounter any issues, have feature suggestions, or need assistance, please submit an issue on our GitHub Support page:</p>
                 <div style="margin-top: 14px;">
                     <a class="btn-link" href="https://github.com/ryu2012/LumiGeo-Support/issues" target="_blank" rel="noopener noreferrer" onclick="trackSupportClick('github_issues')">
@@ -495,47 +470,168 @@
 
             <section class="card" aria-labelledby="heading-privacy-en">
                 <h2 id="heading-privacy-en">Privacy Policy</h2>
-                <p>LumiGeo strictly respects your privacy. All location data and device identifiers remain strictly local. Please review our <a href="privacy.html">Privacy Policy</a> for full details.</p>
+                <p>LumiGeo strictly respects your privacy. Please review our <a href="privacy.html?lang=en">Privacy Policy</a> for full details on permissions, local data storage, and in-app purchases.</p>
+            </section>
+        </main>
+
+        <!-- Simplified Chinese Content -->
+        <main id="content-zh" style="display: none;">
+            <section class="card" aria-labelledby="heading-about-zh">
+                <h2 id="heading-about-zh">应用简介</h2>
+                <p><strong>LumiGeo</strong> 是一款专为 Panasonic LUMIX 数码相机摄影师打造的 iOS 实用工具应用，提供持续的低功耗蓝牙（BLE）后台重连、高精度实时 GPS 地理标记以及时间与时区自动同步功能。同时支持通过 Wi-Fi 从兼容相机导入照片与视频，并完整支持简体中文、日语和英语三种语言。</p>
+                <p style="margin-top: 8px;">只需将 iPhone 放在口袋或相机包中，打开相机电源即可自动重连，实时为拍摄照片写入精准的位置与时间信息（GPS 与时间同步、照片与视频列表浏览均为免费；保存功能可通过一次性买断附加功能解锁）。</p>
+
+                <h3>主要功能</h3>
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <div class="feature-title">⚡ 自动重连与后台同步</div>
+                        <div class="feature-desc">利用 iOS CoreBluetooth 后台保持与恢复机制，即使 iPhone 处于锁屏或睡眠状态，相机开机后也会自动连接并恢复位置信息发送。</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-title">📍 高精度实时 GPS 标记</div>
+                        <div class="feature-desc">根据移动速度与定位精度以合适的频率持续发送纬度、经度与海拔坐标，确保每张照片都能记录准确位置。</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-title">🕒 时间与时区自动同步</div>
+                        <div class="feature-desc">每次与相机建立连接时，自动将 iPhone 的当前时间、时区与夏令时（DST）设置同步至相机。</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-title">📷 Wi-Fi 照片与视频导入（免费浏览／买断解锁保存）</div>
+                        <div class="feature-desc">可通过蓝牙唤醒并连接相机 Wi-Fi，按拍摄日期分组浏览 JPEG / HEIF / RAW (.RW2) 照片及 MP4 / MOV 视频缩略图，支持格式筛选与未导入筛选。购买一次性买断的“照片与视频保存附加功能”后，即可保存至“照片”应用（支持自定义相簿，默认“LumiGeo”）或“文件”应用，并支持 RAW+JPEG / RAW+HEIF 成对保存。</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-title">🌐 三语支持与多相机管理</div>
+                        <div class="feature-desc">界面、系统权限说明以及通信日志（标准／详细模式）完整支持简体中文、日语和英语。可注册多台 LUMIX 机身并一键切换。</div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-title">🔒 高度重视隐私保护</div>
+                        <div class="feature-desc">所有位置信息、相机标识符以及导入的照片和视频均仅在 iPhone 与相机之间本地处理，绝不上传至外部服务器，也不包含广告 SDK 或追踪框架。</div>
+                    </div>
+                </div>
+
+                <h3>已验证兼容机型</h3>
+                <ul>
+                    <li><strong>LUMIX Lab 方式</strong>: Panasonic LUMIX DC-S9 / DC-L10（BLE 直接同步・Wi-Fi 照片与视频导入）</li>
+                    <li><strong>LUMIX Sync 方式</strong>: Panasonic LUMIX DC-S1 / DC-S9（配对时 Wi-Fi 认证 ➡ BLE 同步・Wi-Fi 照片与视频导入）</li>
+                </ul>
+            </section>
+
+            <section class="card" aria-labelledby="heading-install-zh">
+                <h2 id="heading-install-zh">下载 (App Store)</h2>
+                <p>LumiGeo 可在 Apple <strong>App Store</strong> 免费下载。GPS 与时间同步以及相机内照片、视频列表与缩略图浏览均为免费；仅保存照片与视频的功能需要通过可选的一次性买断（非消耗型）“照片与视频保存附加功能”解锁，无订阅或自动续费。</p>
+                <div class="install-badges">
+                    <a href="https://apps.apple.com/app/lumigeo/id6831895829" target="_blank" rel="noopener noreferrer" class="badge-link" aria-label="在 App Store 下载 LumiGeo" onclick="trackInstallClick('app_store')">
+                        <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/zh-cn?size=250x83" alt="在 App Store 下载" class="badge-img" height="48">
+                    </a>
+                </div>
+            </section>
+
+            <section class="card" aria-labelledby="heading-faq-zh">
+                <h2 id="heading-faq-zh">常见问题 (FAQ)</h2>
+                <div class="faq-item">
+                    <div class="faq-question">Q. iPhone 锁屏放在口袋里时也能自动重连吗？</div>
+                    <div class="faq-answer">可以。借助 iOS CoreBluetooth 后台恢复机制，即使 iPhone 处于睡眠状态，打开相机电源后也会自动重新连接蓝牙并恢复发送 GPS 位置信息。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Q. 为什么需要“始终”允许访问位置信息？</div>
+                    <div class="faq-answer">为了在拍摄过程中 iPhone 熄屏或处于后台（放在口袋或相机包中）时，仍能持续向相机发送准确的 GPS 坐标，请将位置权限设为“始终”。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Q. 位置信息等数据会发送到外部服务器吗？</div>
+                    <div class="faq-answer">不会。所有位置信息、设备标识以及导入的照片和视频均仅在 iPhone 与相机之间本地处理，不会向外部服务器传输或收集任何数据。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Q. 会同时自动同步相机时间吗？</div>
+                    <div class="faq-answer">会。每次与相机建立连接时，都会自动将 iPhone 的当前时间、时区与夏令时（DST）设置同步至相机。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Q. 照片与视频导入功能需要付费吗？</div>
+                    <div class="faq-answer">连接相机以及浏览照片和视频列表与缩略图均完全免费。仅将所选照片与视频保存至设备需要可选的一次性买断（非消耗型）“照片与视频保存附加功能”，没有月费或自动续费。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Q. 选择保存至“文件”或“照片”时，文件会保存到哪里？</div>
+                    <div class="faq-answer">选择保存至“文件”应用时，原始文件（JPEG / HEIF / RAW (.RW2) / 视频）会直接保存至“我的 iPhone”＞“LumiGeo”＞“LumiGeo”文件夹中（如存在同名文件，会自动追加 <code>_1</code> 等编号）。选择保存至“照片”应用时，会保存并整理到您指定的相簿中（默认“LumiGeo”）。</div>
+                </div>
+            </section>
+
+            <section class="card" aria-labelledby="heading-support-zh">
+                <h2 id="heading-support-zh">支持与反馈</h2>
+                <p>如在使用中遇到问题、有功能建议或需要协助，欢迎前往 GitHub Issues 页面提交反馈：</p>
+                <div style="margin-top: 14px;">
+                    <a class="btn-link" href="https://github.com/ryu2012/LumiGeo-Support/issues" target="_blank" rel="noopener noreferrer" onclick="trackSupportClick('github_issues')">
+                        <span>在 GitHub Issues 提交反馈</span>
+                        <svg class="external-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3m-2 16H5V5h7V3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7h-2v7z"/></svg>
+                        <span class="sr-only">（在新标签页中打开）</span>
+                    </a>
+                </div>
+            </section>
+
+            <section class="card" aria-labelledby="heading-privacy-zh">
+                <h2 id="heading-privacy-zh">隐私政策</h2>
+                <p>LumiGeo 严格尊重您的隐私。有关系统权限、本地数据存储及应用内购买的详细说明，请参阅<a href="privacy.html?lang=zh-Hans">隐私政策</a>。</p>
             </section>
         </main>
 
         <footer>
-            <p><strong>免責事項 / Disclaimer:</strong> LUMIX および Panasonic は、パナソニックホールディングス株式会社の登録商標または商標です。LumiGeo は独立したサードパーティツールであり、パナソニックと提携、承認、支援されているものではありません。<br>Panasonic and LUMIX are registered trademarks of Panasonic Holdings Corporation. LumiGeo is an independent third-party tool and is not affiliated with, endorsed, or sponsored by Panasonic.</p>
+            <p><strong>免責事項 / Disclaimer / 免责声明:</strong> LUMIX および Panasonic は、パナソニックホールディングス株式会社の登録商標または商標です。LumiGeo は独立したサードパーティツールであり、パナソニックと提携、承認、支援されているものではありません。<br>Panasonic and LUMIX are registered trademarks of Panasonic Holdings Corporation. LumiGeo is an independent third-party tool and is not affiliated with, endorsed, or sponsored by Panasonic.<br>Panasonic 和 LUMIX 是松下控股株式会社（Panasonic Holdings Corporation）的注册商标或商标。LumiGeo 为独立的第三方工具，与松下公司无隶属、认可或赞助关系。</p>
             <p style="margin-top: 10px;">&copy; 2026 LumiGeo Team. All rights reserved.</p>
         </footer>
     </div>
 
     <script>
-        function setLang(lang) {
-            const jaContent = document.getElementById('content-ja');
-            const enContent = document.getElementById('content-en');
-            const tagline = document.getElementById('tagline');
-            const btnJa = document.getElementById('btn-ja');
-            const btnEn = document.getElementById('btn-en');
-
-            if (lang === 'ja') {
-                jaContent.style.display = 'block';
-                enContent.style.display = 'none';
-                tagline.textContent = 'Panasonic LUMIX カメラ GPS ジオタグ自動同期 iOS アプリケーション';
-                document.documentElement.lang = 'ja';
-                btnJa.classList.add('active');
-                btnJa.setAttribute('aria-pressed', 'true');
-                btnEn.classList.remove('active');
-                btnEn.setAttribute('aria-pressed', 'false');
-            } else {
-                jaContent.style.display = 'none';
-                enContent.style.display = 'block';
-                tagline.textContent = 'Automatic Background GPS Geotagging & BLE Sync for Panasonic LUMIX Cameras';
-                document.documentElement.lang = 'en';
-                btnJa.classList.remove('active');
-                btnJa.setAttribute('aria-pressed', 'false');
-                btnEn.classList.add('active');
-                btnEn.setAttribute('aria-pressed', 'true');
+        const LANG_UI = {
+            ja: {
+                contentId: 'content-ja',
+                btnId: 'btn-ja',
+                htmlLang: 'ja',
+                tagline: 'Panasonic LUMIX カメラ GPS 自動同期・写真動画取り込み iOS アプリ'
+            },
+            en: {
+                contentId: 'content-en',
+                btnId: 'btn-en',
+                htmlLang: 'en',
+                tagline: 'Automatic GPS Geotagging & Photo/Video Import for Panasonic LUMIX Cameras'
+            },
+            'zh-Hans': {
+                contentId: 'content-zh',
+                btnId: 'btn-zh',
+                htmlLang: 'zh-Hans',
+                tagline: 'Panasonic LUMIX 相机 GPS 自动同步与照片视频导入 iOS 应用'
             }
+        };
 
-            if (typeof gtag === 'function') {
+        function normalizeLang(lang) {
+            if (!lang) return null;
+            const lower = String(lang).toLowerCase();
+            if (lower === 'ja' || lower.startsWith('ja-')) return 'ja';
+            if (lower === 'zh' || lower === 'zh-hans' || lower === 'zh-cn' || lower.startsWith('zh-hans-') || lower.startsWith('zh-cn-')) return 'zh-Hans';
+            if (lower === 'zh-sg' || lower.startsWith('zh-')) return 'zh-Hans';
+            if (lower === 'en' || lower.startsWith('en-')) return 'en';
+            return null;
+        }
+
+        function setLang(lang, isInitial = false) {
+            const normalized = normalizeLang(lang) || 'en';
+            const ui = LANG_UI[normalized];
+
+            Object.entries(LANG_UI).forEach(([key, cfg]) => {
+                const content = document.getElementById(cfg.contentId);
+                const btn = document.getElementById(cfg.btnId);
+                const isActive = key === normalized;
+                if (content) content.style.display = isActive ? 'block' : 'none';
+                if (btn) {
+                    btn.classList.toggle('active', isActive);
+                    btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+                }
+            });
+
+            document.documentElement.lang = ui.htmlLang;
+            const tagline = document.getElementById('tagline');
+            if (tagline) tagline.textContent = ui.tagline;
+
+            if (!isInitial && typeof gtag === 'function') {
                 gtag('event', 'switch_language', {
-                    selected_language: lang
+                    selected_language: normalized
                 });
             }
         }
@@ -558,41 +654,26 @@
             }
         }
 
-        function copySourceUrl(inputId, btn) {
-            const input = document.getElementById(inputId);
-            if (!input) return;
-            const textToCopy = input.value;
-            const originalText = btn.textContent;
-            const isJa = document.documentElement.lang === 'ja';
-            const feedbackText = isJa ? 'コピー完了！' : 'Copied!';
-
-            if (typeof gtag === 'function') {
-                gtag('event', 'copy_source_url', {
-                    event_category: 'installation',
-                    event_label: 'apps_json'
-                });
+        (function initLang() {
+            const params = new URLSearchParams(window.location.search);
+            const paramLang = normalizeLang(params.get('lang'));
+            if (paramLang) {
+                setLang(paramLang, true);
+                return;
             }
 
-            function showSuccess() {
-                btn.textContent = feedbackText;
-                btn.setAttribute('aria-live', 'polite');
-                setTimeout(() => {
-                    btn.textContent = originalText;
-                }, 2000);
+            const candidates = Array.isArray(navigator.languages) && navigator.languages.length > 0
+                ? navigator.languages
+                : [navigator.language];
+            for (const candidate of candidates) {
+                const detected = normalizeLang(candidate);
+                if (detected) {
+                    setLang(detected, true);
+                    return;
+                }
             }
-
-            if (navigator.clipboard && window.isSecureContext) {
-                navigator.clipboard.writeText(textToCopy).then(showSuccess).catch(() => {
-                    input.select();
-                    document.execCommand('copy');
-                    showSuccess();
-                });
-            } else {
-                input.select();
-                document.execCommand('copy');
-                showSuccess();
-            }
-        }
+            setLang('en', true);
+        })();
     </script>
 </body>
 </html>
