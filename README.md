@@ -26,7 +26,7 @@
 iPhone をポケットやバッグに入れたまま、カメラの電源を入れるだけで自動的に再接続し、撮影写真へリアルタイムに正確な位置情報と時刻を記録します。
 
 ### 配信について (App Store)
-Apple **App Store** にて無料で配信中です（GPS・時刻同期、およびカメラ内メディアの一覧・サムネイル閲覧は無料。保存機能のみ任意の買い切りアドオン「写真・動画の保存アドオン」で解放されます）。<br>
+Apple **App Store** にて無料で配信中です（**対応 OS: iOS 18.0 以降**／GPS・時刻同期、およびカメラ内メディアの一覧・サムネイル閲覧は無料。保存機能のみ任意の買い切りアドオン「写真・動画の保存アドオン」で解放されます）。<br>
 👉 [App Store でダウンロード](https://apps.apple.com/app/lumigeo/id6831895829)
 
 ### 主な特徴
@@ -37,7 +37,7 @@ Apple **App Store** にて無料で配信中です（GPS・時刻同期、およ
 - **時刻・タイムゾーン自動同期**:
   カメラとの接続確立時に、iPhone の現在時刻・タイムゾーン・夏時間（DST）を自動でカメラへ同期します。
 - **Wi-Fi 写真・動画取り込み（閲覧無料／保存は買い切り）**:
-  Bluetooth からカメラの Wi-Fi を起動して接続し、JPEG / HEIF / RAW (.RW2) 写真や MP4 / MOV 動画を撮影日ごとのサムネイル一覧・形式フィルタ・未取り込みフィルタで閲覧できます。買い切りアドオン「写真・動画の保存アドオン」で、「写真」アプリ（指定アルバム対応・デフォルト「LumiGeo」）や「ファイル」アプリへの保存、RAW+JPEG / RAW+HEIF のペア保存を解放できます。
+  Bluetooth からカメラの Wi-Fi を起動して接続し、JPEG / HEIF / RAW (.RW2) 写真や MP4 / MOV 動画を撮影日ごとのサムネイル一覧・形式フィルタ・未取り込みフィルタで閲覧できます。iOS 18 の AccessorySetupKit に対応し、初回許可後は接続確認ダイアログなしで再接続できます。買い切りアドオン「写真・動画の保存アドオン」で、「写真」アプリ（指定アルバム対応・デフォルト「LumiGeo」）や「ファイル」アプリへの保存、RAW+JPEG / RAW+HEIF のペア保存を解放できます。
 - **3 言語対応 & 複数カメラ管理**:
   UI・権限説明・通信ログ（通常／詳細モード）すべてが日本語・英語・簡体字中国語に対応。複数の LUMIX ボディを登録してワンタップで切り替えられます。
 - **高いプライバシー保護**:
@@ -57,7 +57,7 @@ Apple **App Store** にて無料で配信中です（GPS・時刻同期、およ
 Keep your iPhone in your pocket or camera bag; simply turn on your camera, and LumiGeo automatically reconnects and writes accurate location and time data to your photos.
 
 ### Availability (App Store)
-Available for free on the Apple **App Store**. GPS/clock sync and media list/thumbnail browsing are free; saving photos and videos is unlocked by the optional one-time (non-consumable) "Photo & Video Save Add-on" (no subscription or auto-renewal).<br>
+Available for free on the Apple **App Store** (**Requires iOS 18.0 or later**). GPS/clock sync and media list/thumbnail browsing are free; saving photos and videos is unlocked by the optional one-time (non-consumable) "Photo & Video Save Add-on" (no subscription or auto-renewal).<br>
 👉 [Download on the App Store](https://apps.apple.com/app/lumigeo/id6831895829)
 
 ### Key Features
@@ -68,7 +68,7 @@ Available for free on the Apple **App Store**. GPS/clock sync and media list/thu
 - **Automatic Clock & Time Zone Sync**:
   Automatically syncs your iPhone's current time, time zone, and DST settings to the camera each time it connects.
 - **Wi-Fi Photo & Video Import (Browse Free / One-Time Save Add-on)**:
-  Start camera Wi-Fi from Bluetooth and browse JPEG / HEIF / RAW (.RW2) photos and MP4 / MOV videos grouped by date with format and unimported filters. The optional one-time "Photo & Video Save Add-on" unlocks saving to the Photos app (custom album supported, default "LumiGeo") or Files app, including RAW+JPEG / RAW+HEIF pairs.
+  Start camera Wi-Fi from Bluetooth and browse JPEG / HEIF / RAW (.RW2) photos and MP4 / MOV videos grouped by date with format and unimported filters. With iOS 18 AccessorySetupKit support, once a camera's Wi-Fi is authorized, subsequent transfers reconnect automatically without repeated OS join dialogs. The optional one-time "Photo & Video Save Add-on" unlocks saving to the Photos app (custom album supported, default "LumiGeo") or Files app, including RAW+JPEG / RAW+HEIF pairs.
 - **3 Languages & Multi-Camera Management**:
   Fully supports Japanese, English, and Simplified Chinese across the UI, permission prompts, and communication logs (Normal & Detailed modes). Register multiple LUMIX bodies and switch with a single tap.
 - **Privacy-First Design**:
@@ -88,7 +88,7 @@ Available for free on the Apple **App Store**. GPS/clock sync and media list/thu
 只需将 iPhone 放在口袋或相机包中，打开相机电源即可自动重连，实时为拍摄照片写入精准的位置与时间信息。
 
 ### 下载方式 (App Store)
-可在 Apple **App Store** 免费下载（GPS 与时间同步、照片与视频列表及缩略图浏览均为免费；保存功能可通过可选的一次性买断“照片与视频保存附加功能”解锁，无订阅或自动续费）。<br>
+可在 Apple **App Store** 免费下载（**系统要求：iOS 18.0 及以上**／GPS 与时间同步、照片与视频列表及缩略图浏览均为免费；保存功能可通过可选的一次性买断“照片与视频保存附加功能”解锁，无订阅或自动续费）。<br>
 👉 [在 App Store 下载](https://apps.apple.com/app/lumigeo/id6831895829)
 
 ### 主要功能
@@ -99,7 +99,7 @@ Available for free on the Apple **App Store**. GPS/clock sync and media list/thu
 - **时间与时区自动同步**:
   每次与相机建立连接时，自动将 iPhone 的当前时间、时区与夏令时（DST）设置同步至相机。
 - **Wi-Fi 照片与视频导入（免费浏览／买断解锁保存）**:
-  可通过蓝牙唤醒并连接相机 Wi-Fi，按拍摄日期分组浏览 JPEG / HEIF / RAW (.RW2) 照片及 MP4 / MOV 视频缩略图，支持格式筛选与未导入筛选。购买一次性买断的“照片与视频保存附加功能”后，即可保存至“照片”应用（支持自定义相簿，默认“LumiGeo”）或“文件”应用，并支持 RAW+JPEG / RAW+HEIF 成对保存。
+  可通过蓝牙唤醒并连接相机 Wi-Fi，按拍摄日期分组浏览 JPEG / HEIF / RAW (.RW2) 照片及 MP4 / MOV 视频缩略图，支持格式筛选与未导入筛选。借助 iOS 18 AccessorySetupKit 支持，首次授权相机 Wi-Fi 后，后续导入可直接重连而无需重复弹出系统加入确认框。购买一次性买断的“照片与视频保存附加功能”后，即可保存至“照片”应用（支持自定义相簿，默认“LumiGeo”）或“文件”应用，并支持 RAW+JPEG / RAW+HEIF 成对保存。
 - **三语支持与多相机管理**:
   界面、系统权限说明以及通信日志（标准／详细模式）完整支持简体中文、日语和英语。可注册多台 LUMIX 机身并一键切换。
 - **高度重视隐私保护**:

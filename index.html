@@ -301,7 +301,7 @@
                     </div>
                     <div class="feature-item">
                         <div class="feature-title">📷 Wi-Fi 写真・動画取り込み（閲覧無料／保存は買い切り）</div>
-                        <div class="feature-desc">Bluetooth からカメラの Wi-Fi を起動して接続し、JPEG / HEIF / RAW (.RW2) 写真や MP4 / MOV 動画を撮影日ごとのサムネイル一覧・形式フィルタ・未取り込みフィルタで閲覧できます。買い切りアドオン「写真・動画の保存アドオン」で、「写真」アプリ（指定アルバム対応・デフォルト「LumiGeo」）や「ファイル」アプリへの保存、RAW+JPEG / RAW+HEIF のペア保存を解放できます。</div>
+                        <div class="feature-desc">Bluetooth からカメラの Wi-Fi を起動して接続し、JPEG / HEIF / RAW (.RW2) 写真や MP4 / MOV 動画を撮影日ごとのサムネイル一覧・形式フィルタ・未取り込みフィルタで閲覧できます。iOS 18 の AccessorySetupKit に対応しており、初回許可後は接続確認ダイアログなしでスムーズに再接続できます。買い切りアドオン「写真・動画の保存アドオン」で、「写真」アプリ（指定アルバム対応・デフォルト「LumiGeo」）や「ファイル」アプリへの保存、RAW+JPEG / RAW+HEIF のペア保存を解放できます。</div>
                     </div>
                     <div class="feature-item">
                         <div class="feature-title">🌐 3 言語対応 &amp; 複数カメラ管理</div>
@@ -322,7 +322,7 @@
 
             <section class="card" aria-labelledby="heading-install-ja">
                 <h2 id="heading-install-ja">ダウンロード (App Store)</h2>
-                <p>LumiGeo は Apple <strong>App Store</strong> にて無料で配信中です。GPS・時刻同期およびカメラ内メディアの一覧・サムネイル閲覧は無料でご利用いただけます。写真・動画の保存機能のみ、任意の買い切り（非消耗型）アドオン「写真・動画の保存アドオン」で解放できます（月額課金や自動更新はありません）。</p>
+                <p>LumiGeo は Apple <strong>App Store</strong> にて無料で配信中です（<strong>対応 OS: iOS 18.0 以降</strong>）。GPS・時刻同期およびカメラ内メディアの一覧・サムネイル閲覧は無料でご利用いただけます。写真・動画の保存機能のみ、任意の買い切り（非消耗型）アドオン「写真・動画の保存アドオン」で解放できます（月額課金や自動更新はありません）。</p>
                 <div class="install-badges">
                     <a href="https://apps.apple.com/app/lumigeo/id6831895829" target="_blank" rel="noopener noreferrer" class="badge-link" aria-label="App Store から LumiGeo をダウンロード" onclick="trackInstallClick('app_store')">
                         <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/ja-jp?size=250x83" alt="App Store からダウンロード" class="badge-img" height="48">
@@ -355,6 +355,14 @@
                 <div class="faq-item">
                     <div class="faq-question">Q. 保存先を「ファイル」または「写真」にした場合、どこに保存されますか？</div>
                     <div class="faq-answer">「ファイル」アプリを保存先にした場合は、iPhone の「ファイル」アプリ内の「この iPhone 内」＞「LumiGeo」＞「LumiGeo」フォルダにオリジナルファイル（JPEG / HEIF / RAW (.RW2) / 動画）がそのまま保存されます（同名ファイルがある場合は <code>_1</code> などの連番が付与されます）。「写真」アプリを保存先にした場合は、指定したアルバム（デフォルト「LumiGeo」）へ保存・整理されます。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Q. 写真・動画の取り込み時に毎回 Wi-Fi 接続の確認ダイアログは出ますか？</div>
+                    <div class="faq-answer">v1.3.0 から iOS 18 の AccessorySetupKit に対応しています。初回にカメラの Wi-Fi を許可すると、2 回目以降は接続確認ダイアログなしで自動接続されます（接続時に iOS の仕様で「アクセサリネットワーク」等のシステム通知バナーが一時的に表示されることがありますが、操作不要でそのまま接続されます）。許可を解除したい場合は、iPhone の「設定」＞「アプリ」＞「LumiGeo」＞「アクセサリ」から削除できます。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Q. DC-S1 などパスワードなしのカメラ Wi-Fi で認証がタイムアウトします。</div>
+                    <div class="faq-answer">iOS 18 ではパスワードなし（オープン）Wi-Fi の「プライベート Wi-Fi アドレス」が既定で「ローテーション」になっており、アクセサリ設定を削除した後やアドレス変更時にカメラ側の承認が進まない場合があります。カメラの Wi-Fi 待機を一度中止して再ペアリングし、iPhone の「設定」＞「Wi-Fi」から該当カメラの「プライベート Wi-Fi アドレス」を「固定」または「オフ」に変更すると改善することがあります。</div>
                 </div>
             </section>
 
@@ -399,7 +407,7 @@
                     </div>
                     <div class="feature-item">
                         <div class="feature-title">📷 Wi-Fi Photo &amp; Video Import (Browse Free / One-Time Save Add-on)</div>
-                        <div class="feature-desc">Start camera Wi-Fi from Bluetooth and browse JPEG / HEIF / RAW (.RW2) photos and MP4 / MOV videos grouped by date with format and unimported filters. The optional one-time "Photo &amp; Video Save Add-on" unlocks saving to the Photos app (custom album supported, default "LumiGeo") or Files app, including RAW+JPEG / RAW+HEIF pairs.</div>
+                        <div class="feature-desc">Start camera Wi-Fi from Bluetooth and browse JPEG / HEIF / RAW (.RW2) photos and MP4 / MOV videos grouped by date with format and unimported filters. With iOS 18 AccessorySetupKit support, once a camera's Wi-Fi is authorized, subsequent transfers reconnect automatically without repeated OS join dialogs. The optional one-time "Photo &amp; Video Save Add-on" unlocks saving to the Photos app (custom album supported, default "LumiGeo") or Files app, including RAW+JPEG / RAW+HEIF pairs.</div>
                     </div>
                     <div class="feature-item">
                         <div class="feature-title">🌐 3 Languages &amp; Multi-Camera Management</div>
@@ -420,7 +428,7 @@
 
             <section class="card" aria-labelledby="heading-install-en">
                 <h2 id="heading-install-en">Download (App Store)</h2>
-                <p>LumiGeo is available for free on the Apple <strong>App Store</strong>. GPS and clock sync as well as browsing camera photo/video lists and thumbnails are free. Saving photos and videos can be unlocked with the optional one-time (non-consumable) "Photo &amp; Video Save Add-on" — no subscription or auto-renewal.</p>
+                <p>LumiGeo is available for free on the Apple <strong>App Store</strong> (<strong>Requires iOS 18.0 or later</strong>). GPS and clock sync as well as browsing camera photo/video lists and thumbnails are free. Saving photos and videos can be unlocked with the optional one-time (non-consumable) "Photo &amp; Video Save Add-on" — no subscription or auto-renewal.</p>
                 <div class="install-badges">
                     <a href="https://apps.apple.com/app/lumigeo/id6831895829" target="_blank" rel="noopener noreferrer" class="badge-link" aria-label="Download LumiGeo on the App Store" onclick="trackInstallClick('app_store')">
                         <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83" alt="Download on the App Store" class="badge-img" height="48">
@@ -453,6 +461,14 @@
                 <div class="faq-item">
                     <div class="faq-question">Q. Where are files saved when choosing Files or Photos?</div>
                     <div class="faq-answer">When saving to the Files app, original files (JPEG / HEIF / RAW (.RW2) / videos) are saved to "On My iPhone" &gt; "LumiGeo" &gt; "LumiGeo" (if a filename already exists, a numeric suffix such as <code>_1</code> is appended). When saving to the Photos app, items are saved and organized into your selected album (default: "LumiGeo").</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Q. Does an iOS Wi-Fi join dialog appear every time I import photos?</div>
+                    <div class="faq-answer">Starting with v1.3.0, LumiGeo supports iOS 18 AccessorySetupKit. Once you authorize a camera's Wi-Fi the first time, subsequent transfers reconnect automatically without repeated join confirmation dialogs (iOS may still briefly display a non-blocking "Accessory Network" system banner, which requires no action). To revoke authorization, open iPhone Settings &gt; Apps &gt; LumiGeo &gt; Accessories.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Q. Authentication times out on an open (passwordless) camera Wi-Fi such as DC-S1.</div>
+                    <div class="faq-answer">On iOS 18, "Private Wi-Fi Address" defaults to "Rotating" for open networks, which can cause camera approval to stall after removing an accessory permission or rotating MAC addresses. Cancel Wi-Fi standby on the camera, re-pair if needed, and in iPhone Settings &gt; Wi-Fi set "Private Wi-Fi Address" for the camera's network to "Fixed" or "Off".</div>
                 </div>
             </section>
 
@@ -497,7 +513,7 @@
                     </div>
                     <div class="feature-item">
                         <div class="feature-title">📷 Wi-Fi 照片与视频导入（免费浏览／买断解锁保存）</div>
-                        <div class="feature-desc">可通过蓝牙唤醒并连接相机 Wi-Fi，按拍摄日期分组浏览 JPEG / HEIF / RAW (.RW2) 照片及 MP4 / MOV 视频缩略图，支持格式筛选与未导入筛选。购买一次性买断的“照片与视频保存附加功能”后，即可保存至“照片”应用（支持自定义相簿，默认“LumiGeo”）或“文件”应用，并支持 RAW+JPEG / RAW+HEIF 成对保存。</div>
+                        <div class="feature-desc">可通过蓝牙唤醒并连接相机 Wi-Fi，按拍摄日期分组浏览 JPEG / HEIF / RAW (.RW2) 照片及 MP4 / MOV 视频缩略图，支持格式筛选与未导入筛选。借助 iOS 18 AccessorySetupKit 支持，首次授权相机 Wi-Fi 后，后续导入可直接重连而无需重复弹出系统加入确认框。购买一次性买断的“照片与视频保存附加功能”后，即可保存至“照片”应用（支持自定义相簿，默认“LumiGeo”）或“文件”应用，并支持 RAW+JPEG / RAW+HEIF 成对保存。</div>
                     </div>
                     <div class="feature-item">
                         <div class="feature-title">🌐 三语支持与多相机管理</div>
@@ -518,7 +534,7 @@
 
             <section class="card" aria-labelledby="heading-install-zh">
                 <h2 id="heading-install-zh">下载 (App Store)</h2>
-                <p>LumiGeo 可在 Apple <strong>App Store</strong> 免费下载。GPS 与时间同步以及相机内照片、视频列表与缩略图浏览均为免费；仅保存照片与视频的功能需要通过可选的一次性买断（非消耗型）“照片与视频保存附加功能”解锁，无订阅或自动续费。</p>
+                <p>LumiGeo 可在 Apple <strong>App Store</strong> 免费下载（<strong>系统要求：iOS 18.0 及以上</strong>）。GPS 与时间同步以及相机内照片、视频列表与缩略图浏览均为免费；仅保存照片与视频的功能需要通过可选的一次性买断（非消耗型）“照片与视频保存附加功能”解锁，无订阅或自动续费。</p>
                 <div class="install-badges">
                     <a href="https://apps.apple.com/app/lumigeo/id6831895829" target="_blank" rel="noopener noreferrer" class="badge-link" aria-label="在 App Store 下载 LumiGeo" onclick="trackInstallClick('app_store')">
                         <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/zh-cn?size=250x83" alt="在 App Store 下载" class="badge-img" height="48">
@@ -552,6 +568,14 @@
                     <div class="faq-question">Q. 选择保存至“文件”或“照片”时，文件会保存到哪里？</div>
                     <div class="faq-answer">选择保存至“文件”应用时，原始文件（JPEG / HEIF / RAW (.RW2) / 视频）会直接保存至“我的 iPhone”＞“LumiGeo”＞“LumiGeo”文件夹中（如存在同名文件，会自动追加 <code>_1</code> 等编号）。选择保存至“照片”应用时，会保存并整理到您指定的相簿中（默认“LumiGeo”）。</div>
                 </div>
+                <div class="faq-item">
+                    <div class="faq-question">Q. 导入照片和视频时，每次都会弹出 Wi-Fi 连接确认框吗？</div>
+                    <div class="faq-answer">从 v1.3.0 起，LumiGeo 已支持 iOS 18 的 AccessorySetupKit。首次授权相机 Wi-Fi 后，后续导入时无需重复弹出系统加入确认框即可自动连接（连接时 iOS 可能会短暂显示“配件网络”等系统提示横幅，这是系统机制，无需操作）。如需取消授权，可在 iPhone“设置”＞“App”＞“LumiGeo”＞“配件”中移除。</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Q. 连接 DC-S1 等无密码（开放）相机 Wi-Fi 时认证超时怎么办？</div>
+                    <div class="faq-answer">在 iOS 18 中，开放 Wi-Fi 网络的“私有无线局域网地址”默认设为“轮换”，删除配件授权或地址变化后可能导致相机端批准卡住。请先取消相机的 Wi-Fi 等待状态并视需要重新配对，然后在 iPhone 的“设置”＞“无线局域网”（Wi-Fi）中将该相机的“私有无线局域网地址”更改为“固定”或“关闭”。</div>
+                </div>
             </section>
 
             <section class="card" aria-labelledby="heading-support-zh">
@@ -574,7 +598,7 @@
 
         <footer>
             <p><strong>免責事項 / Disclaimer / 免责声明:</strong> LUMIX および Panasonic は、パナソニックホールディングス株式会社の登録商標または商標です。LumiGeo は独立したサードパーティツールであり、パナソニックと提携、承認、支援されているものではありません。<br>Panasonic and LUMIX are registered trademarks of Panasonic Holdings Corporation. LumiGeo is an independent third-party tool and is not affiliated with, endorsed, or sponsored by Panasonic.<br>Panasonic 和 LUMIX 是松下控股株式会社（Panasonic Holdings Corporation）的注册商标或商标。LumiGeo 为独立的第三方工具，与松下公司无隶属、认可或赞助关系。</p>
-            <p style="margin-top: 10px;">&copy; 2026 LumiGeo Team. All rights reserved.</p>
+            <p style="margin-top: 10px;">&copy; 2026-2027 LumiGeo Team. All rights reserved.</p>
         </footer>
     </div>
 
